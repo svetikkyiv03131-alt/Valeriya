@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Логін у коричневих відтінках</title>
+<style>
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #4b3221, #2b1a0d, #1a1008);
+    color: white;
+    position: relative;
+}
+
+/* POPUP зверху */
+.popup {
+    position: fixed;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(139, 69, 19, 0.95);
+    padding: 15px 40px;
+    border-radius: 12px;
+    color: #fff2e6;
+    font-weight: bold;
+    font-size: 18px;
+    box-shadow: 0 0 15px #8b4513, 0 0 30px #a0522d;
+    z-index: 2000;
+    transition: 0.5s;
+}
+.popup.show { top: 20px; }
+
+/* КОРОБКА */
+.box {
+    position: relative;
+    background: rgba(101, 67, 33, 0.85);
+    padding: 40px 45px;
+    width: 380px;
+    border-radius: 25px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 3px solid #a0522d;
+    box-shadow: 0 0 20px #8b4513, 0 0 40px #a0522d, 0 0 60px #d2b48c inset;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #ffe4c4;
+}
+
+/* Форми */
+input {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.1);
+    color: #fff2e6;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 0 8px #8b4513 inset;
+}
+
+input::placeholder {
+    color: #ffe4c4;
+}
+
+/* Кнопка */
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    font-size: 17px;
+    background: linear-gradient(90deg, #a0522d, #8b4513);
+    color: white;
+    cursor: pointer;
+    transition: 0.25s;
+    box-shadow: 0 0 12px #8b4513, 0 0 25px #a0522d;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #d2b48c, 0 0 40px #a0522d;
+}
+</style>
+</head>
+<body>
+
+<!-- POPUP -->
+<div id="popup" class="popup"></div>
+
+<!-- КОРОБКА ЛОГІНУ -->
+<div class="box">
+    <h2>Вхід у систему</h2>
+    <input type="text" id="login" placeholder="Введіть ваш логін">
+    <input type="password" id="password" placeholder="Введіть ваш пароль">
+    <button onclick="checkLogin()">Увійти</button>
+</div>
+
+<script>
+function showPopup(msg) {
+    const popup = document.getElementById("popup");
+    popup.textContent = msg;
+    popup.classList.add("show");
+    setTimeout(() => popup.classList.remove("show"), 3000);
+}
+
+function checkLogin() {
+    let user = document.getElementById("login").value;
+    let password = document.getElementById("password").value;
+
+    if(user === 'Valeriya') {
+        showPopup('Логін вірний');
+        if(password === '0709') {
+            showPopup('Вхід успішний');
+        } else if(password === '') {
+            showPopup('Вхід скасовано');
+        } else {
+            showPopup('Невірний пароль');
+        }
+    } else if(user === '') {
+        showPopup('Введення скасовано');
+    } else {
+        showPopup('Невірний логін');
+    }
+}
+</script>
+
+</body>
+</html>
+

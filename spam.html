@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Жива перевірка на спам</title>
+
+<style>
+
+    /* ====== ЖИВИЙ ФРАКТАЛЬНИЙ ФОН ====== */
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #000;
+        font-family: "Poppins", sans-serif;
+    }
+
+    /* анімована хвиля */
+    .waves {
+        position: absolute;
+        inset: 0;
+        background: conic-gradient(
+            from 0deg,
+            #ff00ff,
+            #7700ff,
+            #00ccff,
+            #00ffaa,
+            #ffdd00,
+            #ff0066,
+            #ff00ff
+        );
+        animation: rotate 10s linear infinite;
+        filter: blur(160px);
+        opacity: 0.6;
+    }
+
+    @keyframes rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+
+    /* ====== ПЛАВАЮЧІ ЖЕЛЕЙНІ ФІГУРИ ====== */
+
+    .blob {
+        position: absolute;
+        width: 320px;
+        height: 320px;
+        background: radial-gradient(circle, #00ffe7, #008cff);
+        border-radius: 60% 40% 70% 30% / 55% 35% 65% 45%;
+        filter: blur(40px);
+        opacity: 0.5;
+        animation: blobMove 8s infinite ease-in-out alternate;
+    }
+
+    .blob:nth-child(2) {
+        background: radial-gradient(circle, #ff00d4, #ff0066);
+        width: 260px;
+        height: 260px;
+        right: 5%;
+        top: 10%;
+        animation-duration: 10s;
+    }
+
+    .blob:nth-child(3) {
+        background: radial-gradient(circle, #fff200, #ff6d00);
+        width: 220px;
+        height: 220px;
+        left: 10%;
+        bottom: 10%;
+        animation-duration: 7s;
+    }
+
+    @keyframes blobMove {
+        from { transform: translate(0, 0) rotate(0deg); }
+        to   { transform: translate(60px, -80px) rotate(45deg); }
+    }
+
+
+    /* ====== ЖИВА АМОРФНА ФОРМА ПОСЕРЕДИНІ ====== */
+
+    .jelly-box {
+        position: relative;
+        padding: 35px 45px;
+        width: 350px;
+        text-align: center;
+        z-index: 10;
+
+        background: rgba(255,255,255,0.1);
+        backdrop-filter: blur(16px);
+
+        border-radius: 55% 40% 65% 45% / 50% 60% 40% 55%;
+        animation: morph 6s infinite ease-in-out alternate;
+
+        box-shadow: 0 0 30px rgba(255,255,255,0.4);
+        color: #fff;
+    }
+
+    @keyframes morph {
+        0% {
+            border-radius: 50% 40% 60% 45% / 45% 55% 40% 60%;
+        }
+        100% {
+            border-radius: 60% 55% 45% 50% / 50% 40% 60% 45%;
+        }
+    }
+
+    h2 {
+        margin: 0 0 15px;
+        font-size: 24px;
+        text-shadow: 0 0 10px #00ffee;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        outline: none;
+        font-size: 18px;
+        margin-bottom: 20px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 10px;
+        color: white;
+        text-align: center;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        cursor: pointer;
+        border-radius: 12px;
+        border: none;
+        background: #00ffea;
+        color: #000;
+        font-weight: bold;
+        transition: .2s;
+    }
+
+    button:hover {
+        transform: scale(1.08);
+        background: #72fff4;
+        box-shadow: 0 0 18px #a6ffff;
+    }
+
+    #result {
+        margin-top: 20px;
+        font-size: 20px;
+        min-height: 30px;
+        text-shadow: 0 0 10px #00fff7;
+    }
+
+</style>
+
+</head>
+<body>
+
+<div class="waves"></div>
+
+<div class="blob"></div>
+<div class="blob"></div>
+<div class="blob"></div>
+
+<div class="jelly-box">
+    <h2>Перевірка на спам</h2>
+
+    <input id="inputText" type="text" placeholder="Введіть текст...">
+
+    <button onclick="checkSpam()">Перевірити</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function isSpam(text) {
+    if (!text) return false;
+    text = text.toLowerCase();
+
+    return text.includes("безкоштовно") ||
+           text.includes("гарантія") ||
+           text.includes("виграш") ||
+           text.includes("акція");
+}
+
+function checkSpam() {
+    let text = document.getElementById("inputText").value.trim();
+    let out = document.getElementById("result");
+
+    if (!text) {
+        out.innerHTML = "⚠️ Ви нічого не ввели!";
+        return;
+    }
+
+    if (isSpam(text)) {
+        out.innerHTML = "🚨 Є СПАМ!";
+    } else {
+        out.innerHTML = "✔️ Спаму немає";
+    }
+}
+</script>
+
+</body>
+</html>
+

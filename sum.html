@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сума діапазону</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #e6ff9c, #b6f57b, #eaffc4);
+            overflow: hidden;
+        }
+
+        /* Абсолютно унікальні абстрактні полігональні хвилі */
+        .poly {
+            position: absolute;
+            width: 400px;
+            height: 250px;
+            background: linear-gradient(135deg, #dfff66, #8bf83a);
+            clip-path: polygon(
+                0% 60%, 20% 55%, 40% 65%, 60% 50%, 80% 60%, 100% 45%, 
+                100% 100%, 0% 100%
+            );
+            opacity: 0.25;
+            filter: blur(4px);
+            animation: morph 12s infinite ease-in-out, float 10s infinite ease-in-out;
+        }
+
+        .p1 { left: -80px; top: 0px; animation-delay: 0s; }
+        .p2 { right: -90px; top: 40%; animation-delay: 3s; transform: rotate(25deg); }
+        .p3 { left: 35%; bottom: -60px; animation-delay: 6s; transform: rotate(-20deg); }
+
+        @keyframes morph {
+            0% {
+                clip-path: polygon(
+                    0% 60%, 20% 55%, 40% 65%, 60% 50%, 80% 60%, 100% 45%, 
+                    100% 100%, 0% 100%
+                );
+            }
+            50% {
+                clip-path: polygon(
+                    0% 55%, 25% 70%, 45% 50%, 65% 65%, 85% 40%, 100% 60%, 
+                    100% 100%, 0% 100%
+                );
+            }
+            100% {
+                clip-path: polygon(
+                    0% 60%, 20% 55%, 40% 65%, 60% 50%, 80% 60%, 100% 45%, 
+                    100% 100%, 0% 100%
+                );
+            }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-35px) scale(1.05); }
+            100% { transform: translateY(0) scale(1); }
+        }
+
+        .box {
+            position: relative;
+            z-index: 10;
+            background: #ffffffcc;
+            padding: 25px 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            backdrop-filter: blur(8px);
+            min-width: 300px;
+        }
+
+        input {
+            padding: 10px 15px;
+            width: 80%;
+            border-radius: 10px;
+            border: 1px solid #a4d96c;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #aef25f;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: 0.25s;
+        }
+
+        button:hover {
+            background: #92db45;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Унікальні абстрактні хвилі -->
+    <div class="poly p1"></div>
+    <div class="poly p2"></div>
+    <div class="poly p3"></div>
+
+    <!-- центральне віконце -->
+    <div class="box">
+        <h2>Обчислення суми діапазону</h2>
+        <input type="number" id="start" placeholder="Початок діапазону">
+        <input type="number" id="end" placeholder="Кінець діапазону">
+        <br>
+        <button onclick="calculate()">Обчислити</button>
+
+        <div class="result" id="output"></div>
+    </div>
+
+    <script>
+        function calculate() {
+            let start = Number(document.getElementById("start").value);
+            let end = Number(document.getElementById("end").value);
+            let sum = 0;
+
+            if (isNaN(start) || isNaN(end)) {
+                document.getElementById("output").innerText = "Введіть обидва числа!";
+                return;
+            }
+
+            for (let i = start; i <= end; i++) {
+                sum += i;
+            }
+
+            document.getElementById("output").innerText =
+                "Сума чисел від " + start + " до " + end + " = " + sum;
+        }
+    </script>
+
+</body>
+</html>
+

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вгадай число - Zaffiro</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #081c4d; /* темний фон для контрасту */
+    font-family: 'Orbitron', sans-serif;
+    overflow: hidden;
+}
+
+.card {
+    background: #0f52ba; /* Zaffiro */
+    padding: 40px 30px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(15,82,186,0.6);
+    width: 400px;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+}
+
+h2 {
+    margin-bottom: 20px;
+    font-size: 2rem;
+    text-shadow: 0 0 10px #fff;
+}
+
+input[type=number] {
+    width: 80px;
+    padding: 10px;
+    font-size: 1.2rem;
+    border-radius: 12px;
+    border: none;
+    text-align: center;
+    outline: none;
+    margin-right: 10px;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+}
+
+button {
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: none;
+    background: #fff;
+    color: #0f52ba;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+#msg {
+    margin-top: 25px;
+    font-size: 1.4rem;
+    min-height: 40px;
+    color: #fffd;
+    text-shadow: 0 0 6px #fff;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+#msg.correct { color: #00ffcc; transform: scale(1.2);}
+#msg.too-high { color: #ff4d4d; transform: scale(1.1);}
+#msg.too-low { color: #ffdd57; transform: scale(1.1);}
+#msg.cancelled { color: #bbb; transform: scale(1);}
+
+/* Плаваючі трикутники */
+.triangle {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-bottom: 20px solid rgba(15,82,186,0.3);
+    opacity: 0.6;
+    animation: floatTriangle linear infinite;
+}
+
+@keyframes floatTriangle {
+    0% { transform: translateY(100vh) rotate(0deg); }
+    100% { transform: translateY(-20vh) rotate(360deg); }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Вгадай число</h2>
+    <input type="number" id="guess" placeholder="0-100">
+    <button onclick="checkNumber()">Відгадати</button>
+    <span id="msg">Введіть число та натисніть "Відгадати"</span>
+</div>
+
+<script>
+// Генеруємо випадкове число для гри
+const randomNumber = Math.floor(Math.random() * 101);
+
+// Функція гри
+function checkNumber() {
+    const msg = document.getElementById("msg");
+    let number = document.getElementById("guess").value;
+
+    if (number === '') {
+        msg.textContent = "Гру скасовано!";
+        msg.className = "cancelled";
+        return;
+    }
+
+    number = Number(number);
+
+    if (isNaN(number)) {
+        msg.textContent = "Будь ласка, введіть число!";
+        msg.className = "cancelled";
+        return;
+    }
+
+    if (number > randomNumber) {
+        msg.textContent = "Завелике число. Спробуйте ще.";
+        msg.className = "too-high";
+    } else if (number < randomNumber) {
+        msg.textContent = "Замале число. Спробуйте ще.";
+        msg.className = "too-low";
+    } else {
+        msg.textContent = "Ви вгадали!";
+        msg.className = "correct";
+    }
+}
+
+// Додаємо плаваючі трикутники
+const totalTriangles = 20;
+
+for (let i = 0; i < totalTriangles; i++) {
+    const tri = document.createElement('div');
+    tri.classList.add('triangle');
+    tri.style.left = Math.random() * 100 + 'vw';
+    tri.style.animationDuration = (5 + Math.random() * 10) + 's';
+    tri.style.opacity = 0.3 + Math.random() * 0.5;
+    tri.style.transform = `rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(tri);
+}
+</script>
+</body>
+</html>
+
+

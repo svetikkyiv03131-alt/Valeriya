@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <title>Оцінка — Не звичайна форма</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(140deg, #1e084c, #4c1cff, #8e4fff);
+      font-family: "Poppins", sans-serif;
+    }
+
+    /* КРУГЛА ПАНЕЛЬ */
+    .circle-panel {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, #ffffff22, #00000025);
+      border-radius: 50%;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 40px rgba(0,0,0,0.4), inset 0 0 25px rgba(255,255,255,0.15);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      animation: pop 0.9s ease;
+      transform-style: preserve-3d;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    h2 {
+      color: #e7dcff;
+      text-shadow: 0 0 10px #b484ff;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 60%;
+      padding: 14px;
+      border-radius: 20px;
+      border: none;
+      outline: none;
+      font-size: 18px;
+      text-align: center;
+      background: #ffffffcc;
+      transition: 0.3s;
+    }
+    input:focus {
+      box-shadow: 0 0 12px #c396ff;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 26px;
+      border: none;
+      border-radius: 25px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      background: linear-gradient(135deg, #b059ff, #6f1aff);
+      color: white;
+      box-shadow: 0 7px 20px rgba(0,0,0,0.4);
+      transition: 0.3s;
+    }
+    button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.45);
+    }
+
+    .result {
+      margin-top: 18px;
+      font-size: 20px;
+      color: #e8d8ff;
+      font-weight: 700;
+      text-shadow: 0 0 7px #b684ff;
+      height: 26px;
+    }
+
+    /* ФОН З ПЛАВАЮЧИХ ФІГУР */
+    .float {
+      position: absolute;
+      background: #ffffff22;
+      border-radius: 50%;
+      animation: updown 6s ease-in-out infinite;
+      filter: blur(3px);
+    }
+    @keyframes updown {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-35px); }
+      100% { transform: translateY(0); }
+    }
+
+    .float:nth-child(1) { width: 140px; height: 140px; top: 10%; left: 12%; animation-duration: 7s; }
+    .float:nth-child(2) { width: 200px; height: 200px; bottom: 8%; right: 15%; animation-duration: 9s; }
+    .float:nth-child(3) { width: 100px; height: 100px; top: 65%; left: 5%; animation-duration: 6s; }
+  </style>
+</head>
+<body>
+
+  <div class="float"></div>
+  <div class="float"></div>
+  <div class="float"></div>
+
+  <div class="circle-panel">
+    <h2>Введіть вашу оцінку</h2>
+    <input type="number" id="mark" placeholder="1 — 12">
+    <button onclick="checkGrade()">Результат</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function checkGrade() {
+      let mark = +document.getElementById("mark").value;
+      let msg = "";
+
+      switch (mark) {
+        case 1:
+        case 2:
+        case 3:
+          msg = "Це тобі буде капець!";
+          break;
+        case 4:
+        case 5:
+        case 6:
+          msg = "Вже краще!";
+          break;
+        case 7:
+        case 8:
+        case 9:
+          msg = "Набагато краще!";
+          break;
+        case 10:
+        case 11:
+        case 12:
+          msg = "Ти просто відмінниця!";
+          break;
+        default:
+          msg = "Введіть число від 1 до 12!";
+      }
+
+      document.getElementById("result").textContent = msg;
+    }
+  </script>
+</body>
+</html>

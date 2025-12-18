@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notebook Sum</title>
+
+<style>
+    /* ====== НОВИЙ КРУТИЙ АБСТРАКТНИЙ ФОН ====== */
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Courier New", monospace;
+        overflow: hidden;
+        position: relative;
+        background: #000;
+    }
+
+    /* Рухливі кольорові плями */
+    .blob {
+        position: absolute;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, #ff9bcd, transparent 60%);
+        filter: blur(90px);
+        animation: move1 12s infinite alternate ease-in-out;
+    }
+
+    .blob:nth-child(2) {
+        background: radial-gradient(circle, #7ab8ff, transparent 60%);
+        animation: move2 14s infinite alternate-reverse ease-in-out;
+    }
+
+    .blob:nth-child(3) {
+        background: radial-gradient(circle, #ffe28a, transparent 60%);
+        animation: move3 10s infinite alternate ease-in-out;
+    }
+
+    @keyframes move1 {
+        from { transform: translate(-40%, -20%) scale(1); }
+        to   { transform: translate(30%, 20%) scale(1.3); }
+    }
+
+    @keyframes move2 {
+        from { transform: translate(20%, 40%) scale(1); }
+        to   { transform: translate(-20%, -30%) scale(1.4); }
+    }
+
+    @keyframes move3 {
+        from { transform: translate(-10%, 50%) scale(1); }
+        to   { transform: translate(40%, -20%) scale(1.2); }
+    }
+
+    /* ====== БЛОКНОТ ====== */
+    .page {
+        background: #fffdf7;
+        width: 420px;
+        padding: 35px;
+        border: 2px solid #d6c7a4;
+        box-shadow: 0 0 25px rgba(0,0,0,0.4);
+        border-radius: 6px;
+        position: relative;
+        z-index: 10; /* поверх фону */
+
+        background-image:
+            repeating-linear-gradient(to bottom, transparent 0px, transparent 22px, rgba(0,0,255,0.08) 23px),
+            repeating-linear-gradient(to right, transparent 0px, transparent 40px, rgba(255,0,0,0.1) 41px);
+    }
+
+    .sticker {
+        position: absolute;
+        top: -15px;
+        right: -15px;
+        background: #ffdd7a;
+        padding: 8px 14px;
+        transform: rotate(8deg);
+        font-size: 14px;
+        border-radius: 5px;
+        box-shadow: 0 0 5px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 20px;
+        color: #444;
+    }
+
+    label {
+        font-size: 18px;
+    }
+
+    input {
+        width: 100%;
+        padding: 8px;
+        font-size: 18px;
+        margin: 5px 0 18px;
+        border: none;
+        border-bottom: 2px solid #555;
+        background: transparent;
+        outline: none;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #ffa85e;
+        border: none;
+        font-size: 18px;
+        cursor: pointer;
+        border-radius: 4px;
+        font-weight: bold;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        background: #ff9a49;
+    }
+
+    #result {
+        margin-top: 20px;
+        font-size: 20px;
+        text-align: center;
+        font-weight: bold;
+        color: #333;
+    }
+</style>
+</head>
+<body>
+
+<!-- Три анімовані кольорові плями -->
+<div class="blob"></div>
+<div class="blob"></div>
+<div class="blob"></div>
+
+<div class="page">
+    <div class="sticker">Нотатка</div>
+
+    <h2>Калькулятор (0–1)</h2>
+
+    <label>Перше число:</label>
+    <input id="a" type="number" step="0.01">
+
+    <label>Друге число:</label>
+    <input id="b" type="number" step="0.01">
+
+    <button onclick="calc()">Порахувати</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function valid(n) {
+    return !(isNaN(n) || n < 0 || n > 1);
+}
+
+function calc() {
+    let a = +document.getElementById("a").value;
+    let b = +document.getElementById("b").value;
+    let out = document.getElementById("result");
+
+    if (!valid(a)) {
+        out.innerHTML = "Помилка: перше число неправильне";
+        return;
+    }
+
+    if (!valid(b)) {
+        out.innerHTML = "Помилка: друге число неправильне";
+        return;
+    }
+
+    out.innerHTML = "Сума: " + (a + b).toFixed(2);
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+

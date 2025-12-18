@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let money = +prompt('Яку суму хочете зняти','');
+if (money < 50 || money > 3000) {
+  alert( 'На жаль, Ви  можете зняти гроші на суму від 50 грн. до 3000 грн.');
+}else if (money % 50 ===0) {
+    alert( `Ваша сума прийнята, очікуйте на видачу грошей ${money} грн`);
+}else {
+    alert( 'Сума має бути кратна 50 грн.');
+}
+/*let age= prompt('Скільки вам років?', '');
+if (age >=18 && age <= 100) {
+    alert('Ласкаво просимо');}
+else if (age <= 18 && age >0) {
+    alert('Ви малий');}
+else {
+    alert('Ви старий');}*/
+
+    </script>
+</body>
+</html> 

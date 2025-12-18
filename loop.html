@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        /* let i = -4;
+            while (i) {
+                alert( i );
+                i--;
+            } 
+           let count = 24;
+           do {
+            alert(count);
+            count++;
+           } while (count < 4);*/
+        /*let min=+prompt("Введіть мінімальне число","");
+       let max=+prompt("Введіть максимальне число","");
+   for (let count = min; count <=max; ++count){ 
+       if (count % 2 ==0)
+       document.writeln(count);
+   }*/
+        /*let min=+prompt("min?","");
+        let max=+prompt("max?","");
+        let sum=0
+       for (let count = min; count <=max; ++count){ 
+           sum += count;
+       }
+       alert(sum)
+       let happy = +prompt("Скільки разів привітати");
+       for (let count = 1; count <= min; count++) {
+       document.writeln('$[count+1]: Слава Україні!');
+       }
+       document.writeln('Героям слава! $[min]');
+       let num;
+       do {
+         num = prompt("Введіть число, більше за 100?", 0);
+       } while (num <= 100 && num!=null);
+       if (num===null){
+         alert("До побачення!")
+       }else{
+       alert ("Ваше число: " + num)
+       }*/
+        let randomNumber = 66; // загадане число
+        let number;
+
+        do {
+            number = prompt("Вгадайте число від 0 до 100:");
+
+            if (number === null) { // користувач натиснув Cancel
+                alert("Гру скасовано!");
+                break;
+            }
+
+            number = Number(number); // переводимо введене у число
+
+            if (number > randomNumber) {
+                alert("Завелике число. Спробуйте ще.");
+            } else if (number < randomNumber) {
+                alert("Замале число. Спробуйте ще.");
+            } else if (number === randomNumber) {
+                alert("Ви вгадали!");
+            } else {
+                alert("Будь ласка, введіть число!");
+            }
+
+        } while (number !== randomNumber);
+
+
+    </script>
+</body>
+
+</html>

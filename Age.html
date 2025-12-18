@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Літаюча Земля з неоновим контуром</title>
+<style>
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #0a0018, #050010, #000);
+    color: white;
+    position: relative;
+}
+
+/* Літаюча Земля */
+.earth {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: url("https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg") no-repeat center/contain;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    animation: fly 20s ease-in-out infinite alternate,
+               rotate 15s linear infinite;
+    filter: drop-shadow(0 0 30px #00f0ff);
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes fly {
+    0%   { top: 5%; left: 5%; }
+    25%  { top: 70%; left: 10%; }
+    50%  { top: 60%; left: 80%; }
+    75%  { top: 20%; left: 70%; }
+    100% { top: 5%; left: 5%; }
+}
+
+/* POPUP */
+.popup {
+    position: fixed;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(50, 0, 80, 0.9);
+    padding: 15px 40px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    color: #ffbfff;
+    font-weight: bold;
+    font-size: 18px;
+    box-shadow: 0 0 25px #c300ff, 0 0 50px #ff00ff;
+    transition: 0.5s;
+    z-index: 2000;
+}
+.popup.show { top: 20px; }
+
+/* КОРОБКА з неоновим контуром */
+.box {
+    position: relative;
+    z-index: 10;
+    background: rgba(20, 0, 35, 0.75);
+    padding: 40px 45px;
+    width: 380px;
+    border-radius: 25px;
+    text-align: center;
+    backdrop-filter: blur(15px);
+    border: 3px solid #9a00ff; /* фіолетовий контур */
+    box-shadow: 0 0 20px #9a00ff, 0 0 40px #c300ff, 0 0 60px #ff00ff; /* неон */
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #e0cfff;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.1);
+    color: #ffdfff;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 0 10px #c300ff inset;
+}
+
+input::placeholder {
+    color: #e3b3ff;
+}
+
+/* Фіолетова кнопка з неоном */
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    font-size: 17px;
+    background: linear-gradient(90deg, #9a00ff, #6a00ff);
+    color: white;
+    cursor: pointer;
+    transition: 0.25s;
+    box-shadow: 0 0 15px #9a00ff, 0 0 30px #c300ff;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px #ff00ff, 0 0 50px #c300ff;
+}
+</style>
+</head>
+<body>
+
+<!-- Літаюча Земля -->
+<div class="earth"></div>
+
+<!-- POPUP -->
+<div id="popup" class="popup"></div>
+
+<!-- КОРОБКА -->
+<div class="box">
+    <h2>Скільки вам років?</h2>
+    <input id="age" type="number" placeholder="Введіть ваш вік">
+    <button onclick="checkAge()">Перевірити</button>
+</div>
+
+<script>
+function showPopup(msg) {
+    const popup = document.getElementById("popup");
+    popup.textContent = msg;
+    popup.classList.add("show");
+    setTimeout(() => popup.classList.remove("show"), 3000);
+}
+
+function checkAge() {
+    const age = Number(document.getElementById("age").value);
+
+    if (age >= 18 && age <= 100) {
+        showPopup("🚀 Ласкаво просимо, космічний мандрівнику!");
+    } 
+    else if (age > 0 && age < 18) {
+        showPopup("🪐 Ти ще юний для цієї подорожі.");
+    } 
+    else {
+        showPopup("🌑 Ви древніший за всесвіт...");
+    }
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

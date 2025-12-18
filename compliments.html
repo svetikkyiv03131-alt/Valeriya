@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compliments Box</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff7f0; /* сливочний фон */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .compliment-box {
+            background: #fff1e6; /* ніжний кремовий */
+            padding: 30px 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+        }
+
+        .compliment-box::before {
+            content: "";
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: #ffe0b3;
+            border-radius: 50%;
+            top: -50px;
+            left: calc(50% - 50px);
+            z-index: -1;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #ff6f61;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            margin: 5px 0;
+            color: #8b5e3c;
+            font-weight: 500;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 1px solid #e0cfc1;
+        }
+
+        button {
+            background: #ffd8b3;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #ffc299;
+        }
+    </style>
+</head>
+<body>
+    <div class="compliment-box">
+        <h2>How many compliments do you want?</h2>
+        <input type="number" id="numberInput" value="5" min="1" max="30">
+        <br>
+        <button onclick="showCompliments()">Get Compliments</button>
+        <ul id="complimentsList"></ul>
+    </div>
+
+    <script>
+        const compliments = [
+            "smart","creative","strong","brave","helpful","clever","skilled","focused",
+            "talented","reliable","calm","sharp","bright","kind","honest","patient",
+            "curious","polite","confident","ambitious","friendly","responsible",
+            "energetic","hardworking","organized","thoughtful","adaptive","determined","fair"
+        ];
+
+        function showCompliments() {
+            const number = +document.getElementById("numberInput").value;
+            const list = document.getElementById("complimentsList");
+            list.innerHTML = "";
+
+            for (let i = 0; i < number; i++) {
+                let randIndex = Math.floor(Math.random() * compliments.length);
+                let li = document.createElement("li");
+                li.textContent = `${i + 1}. ${compliments[randIndex]}`;
+                list.appendChild(li);
+            }
+        }
+    </script>
+</body>
+</html>
+
+
+

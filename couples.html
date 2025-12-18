@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Парні числа</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+
+            background: radial-gradient(circle at center, #ff1e4b, #7a00b4 80%);
+        }
+
+        /* УНІКАЛЬНИЙ ФОН: НЕОНОВА СІТКА */
+        .grid {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                90deg,
+                rgba(255, 0, 80, 0.25) 0,
+                rgba(255, 0, 80, 0.25) 2px,
+                transparent 2px,
+                transparent 80px
+            ),
+            repeating-linear-gradient(
+                0deg,
+                rgba(150, 0, 255, 0.23) 0,
+                rgba(150, 0, 255, 0.23) 2px,
+                transparent 2px,
+                transparent 80px
+            );
+            transform: rotate(15deg);
+            animation: moveGrid 16s linear infinite;
+            opacity: 0.25;
+        }
+
+        @keyframes moveGrid {
+            from { transform: rotate(15deg) translateY(0); }
+            to   { transform: rotate(15deg) translateY(-200px); }
+        }
+
+        /* ПЛАВАЮЧІ НЕОНОВІ ФРАГМЕНТИ */
+        .shape {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(135deg, #ff005d, #8d00ff);
+            filter: blur(20px);
+            opacity: 0.22;
+            border-radius: 20% 70% 50% 40%;
+            animation: float 10s infinite ease-in-out alternate;
+        }
+
+        .s1 { top: -40px; left: 10%; animation-duration: 12s; }
+        .s2 { bottom: -50px; right: 5%; animation-duration: 10s; }
+        .s3 { top: 40%; left: 70%; animation-duration: 14s; }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg) scale(1); }
+            50% { transform: translateY(-35px) rotate(20deg) scale(1.1); }
+            100% { transform: translateY(0) rotate(-10deg) scale(1); }
+        }
+
+        /* ЦЕНТРАЛЬНИЙ БЛОК */
+        .box {
+            position: relative;
+            z-index: 10;
+            background: rgba(30, 0, 40, 0.55);
+            padding: 30px 40px;
+            border-radius: 18px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 100, 200, 0.5);
+            box-shadow: 0 0 25px rgba(255, 0, 140, 0.4);
+            text-align: center;
+            width: 300px;
+        }
+
+        h2 {
+            color: #ff85e3;
+            text-shadow: 0 0 8px #ff0099;
+        }
+
+        input {
+            padding: 10px 15px;
+            width: 80%;
+            border-radius: 10px;
+            border: none;
+            margin-bottom: 12px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            outline: none;
+        }
+
+        input::placeholder {
+            color: #ffe3ff;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #ff008c, #b300ff);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: white;
+            transition: 0.25s;
+        }
+
+        button:hover {
+            transform: scale(1.07);
+            box-shadow: 0 0 15px #ff00d4;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-size: 1.2rem;
+            color: #ffd9ff;
+            text-shadow: 0 0 5px #ff00e6;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Унікальний фон -->
+    <div class="grid"></div>
+    <div class="shape s1"></div>
+    <div class="shape s2"></div>
+    <div class="shape s3"></div>
+
+    <!-- Центральний блок -->
+    <div class="box">
+        <h2>Парні числа</h2>
+
+        <input type="number" id="start" placeholder="Початок діапазону">
+        <input type="number" id="end" placeholder="Кінець діапазону">
+
+        <button onclick="calc()">Показати</button>
+
+        <div class="result" id="out"></div>
+    </div>
+
+
+    <script>
+        function calc() {
+            let start = Number(document.getElementById("start").value);
+            let end = Number(document.getElementById("end").value);
+            let result = "";
+
+            if (isNaN(start) || isNaN(end)) {
+                document.getElementById("out").innerText = "Введіть числа!";
+                return;
+            }
+
+            for (let i = start; i <= end; i++) {
+                if (i % 2 === 0) result += i + " ";
+            }
+
+            document.getElementById("out").innerText =
+                result === "" ? "Немає парних чисел" : result;
+        }
+    </script>
+
+</body>
+</html>

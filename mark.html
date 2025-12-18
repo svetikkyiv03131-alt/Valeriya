@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        body{
+            background-color: lavender;
+        }
+    </style>
+    <script>
+        /*let mark =+prompt('Введіть оцінку від 1 до 12',);
+switch ( mark ) {
+case 1:
+case 2:
+case 3:
+alert('Це тобі буде капець!');
+break;
+case 4:
+case 5:
+case 6:
+alert('Вже краще!');
+break;
+case 7:
+case 8:
+case 9:
+alert('Набагато краще!');
+break;
+case 10:
+case 11:
+case 12:
+alert('Ти просто відмінниця!');
+break;
+default:
+}*/
+    </script>
+    <div id="buttonBox" style="display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;background:#7a3ea5;color:#fff;border-radius:8px;margin:80px auto 20px;max-width:360px;">
+        <form id="markForm" style="display:flex;gap:8px;align-items:center;width:100%;justify-content:center;">
+            <label for="markSelect" style="margin:0;color:#fff;">Оцінка:</label>
+            <select id="markSelect" name="mark">
+                <option value="">-- виберіть --</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+            </select>
+            <button type="submit">Результат</button>
+        </form>
+        <div id="markMessage" style="margin-top:12px;background:rgba(255,255,255,0.12);padding:8px;border-radius:6px;width:100%;text-align:center;min-height:28px;color:#fff;"></div>
+    </div>
+
+    <script>
+    (function(){
+        const form = document.getElementById('markForm');
+        if (!form) return;
+        form.addEventListener('submit', function(e){
+            e.preventDefault();
+            const val = parseInt(document.getElementById('markSelect').value, 10);
+            const out = document.getElementById('markMessage');
+            let text = '';
+            switch ( val ) {
+                case 1:
+                case 2:
+                case 3:
+                    text = 'Це тобі буде капець!';
+                    break;
+                case 4:
+                case 5:
+                case 6:
+                    text = 'Вже краще!';
+                    break;
+                case 7:
+                case 8:
+                case 9:
+                    text = 'Набагато краще!';
+                    break;
+                case 10:
+                case 11:
+                case 12:
+                    text = 'Ти просто відмінниця!';
+                    break;
+                default:
+                    text = '';
+            }
+            if (out) out.textContent = text;
+        });
+    })();
+    </script>
+</body>
+</html>

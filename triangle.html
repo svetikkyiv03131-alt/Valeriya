@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+        <style>
+            body{
+            background-color: lightgoldenrodyellow;}
+        p{
+            background-color: skyblue;
+            color: gray;
+            font-size: 50px;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <script>
+      
+    let a = prompt("Введіть сторону a:", "");
+    let b = prompt("Введіть сторону b:", "");
+    let c = prompt("Введіть сторону c:", "");
+    if (a === null || b === null || c === null || a === "" || b === "" || c === "") {
+        alert('Вхід скасовано');
+    } else{
+        a = Number(a);
+        b = Number(b);  
+        c = Number(c);
+    let P = a + b + c;
+    let p = P / 2;
+    if (a + b > c && a + c > b && b + c > a) {
+        let S = Math.sqrt(p * (p - a) * (p - b) * (p - c));
+        document.write(`<p>Периметр трикутника зі сторонами a=${a}, b=${b}, c=${c} дорівнює ${P}</p>`);
+        document.write(`<p>Площа трикутника зі сторонами a=${a}, b=${b}, c=${c} дорівнює ${S}</p>`);
+    } else {
+        document.write(`<p>Трикутник зі сторонами a=${a}, b=${b}, c=${c} не існує.</p>`);}
+    }
+    
+    </script>
+</body>
+</html>

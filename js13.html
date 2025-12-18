@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const alphabet = [
+  "а","б","в","г","ґ","д","е","є","ж","з","и","і","ї","й",
+  "к","л","м","н","о","п","р","с","т","у","ф","х","ц",
+  "ч","ш","щ","ь","ю","я"
+];
+
+let letter = prompt("Введи маленьку українську букву:");
+let position = -1;
+
+for (let i = 0; i < alphabet.length; i++) {
+  if (alphabet[i] === letter) {
+    position = i + 1;
+    break;
+  }
+}
+if (position === -1) {
+  alert("Такої букви в українському алфавіті немає");
+} else {
+  alert("Це " + position + "-а літера українського алфавіту");
+}
+/*const alphabet = [
+  "а","б","в","г","ґ","д","е","є","ж","з","и","і","ї","й",
+  "к","л","м","н","о","п","р","с","т","у","ф","х","ц",
+  "ч","ш","щ","ь","ю","я"
+];
+
+// вибираємо випадкову букву
+let randomIndex = Math.floor(Math.random() * alphabet.length);
+let randomLetter = alphabet[randomIndex];
+
+alert("Буква: " + randomLetter);
+
+// питаємо номер
+let answer = prompt("На якому номері ця буква в алфавіті?");
+
+let correctNumber = randomIndex + 1;
+
+if (Number(answer) === correctNumber) {
+  alert("Правильно! Це " + correctNumber + "-а літера.");
+} else {
+  alert(
+    "Неправильно.\nПравильна відповідь: " + correctNumber + "-а літера."
+  );
+}*/
+
+
+    </script>
+</body>
+</html>

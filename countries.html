@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Статистика населення</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #2a1a2b; /* темно-фіолетовий фон */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        padding-top: 50px;
+    }
+
+    /* Кнопка зверху */
+    .show-btn {
+        background: linear-gradient(135deg, #7a3a50, #a83b64);
+        color: #fff0f5;
+        border: none;
+        padding: 15px 30px;
+        font-size: 16px;
+        border-radius: 10px;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+        transition: transform 0.2s, background 0.3s;
+        margin-bottom: 30px;
+    }
+
+    .show-btn:hover {
+        transform: scale(1.05);
+        background: linear-gradient(135deg, #a83b64, #7a3a50);
+    }
+
+    /* Вікно-прапор */
+    .flag-window {
+        background: linear-gradient(135deg, #5e2b3b, #8e3b5b); /* фіолетово-бордовий градієнт */
+        padding: 30px 50px;
+        border-radius: 20px 50px 20px 50px; /* нестандартна форма */
+        box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        max-width: 700px; /* збільшена ширина */
+        width: 90%; /* адаптивно для менших екранів */
+        color: #fff0f5;
+        text-align: center;
+        position: relative;
+        opacity: 0;
+        transform: scale(0.9);
+        transition: opacity 0.5s ease, transform 0.5s ease;
+        display: none;
+    }
+
+    .flag-window.show {
+        display: block;
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    .flag-window::before {
+        content: "";
+        position: absolute;
+        width: 120px;
+        height: 60px;
+        background: #9b2d5d;
+        top: -30px;
+        left: calc(50% - 60px);
+        transform: rotate(15deg);
+        border-radius: 10px;
+        opacity: 0.7;
+    }
+
+    h2 {
+        margin-bottom: 15px;
+        color: #ffd1dc;
+    }
+
+    ul {
+        text-align: left;
+        padding-left: 20px;
+    }
+
+    li {
+        margin: 3px 0;
+    }
+</style>
+</head>
+<body>
+
+<!-- Кнопка зверху -->
+<button class="show-btn" id="showBtn">Переглянути статистику населення</button>
+
+<!-- Вікно-прапор -->
+<div class="flag-window" id="flagWindow">
+    <h2>Статистика населення</h2>
+    <p id="summary"></p>
+    <h3>Топ 10 країн за населенням</h3>
+    <ul id="top10"></ul>
+</div>
+
+<script>
+// Дані населення (повний список країн)
+let salaries = {
+"Afghanistan": 41100000,
+"Albania": 2830000,
+"Algeria": 45600000,
+"Andorra": 80000,
+"Angola": 35600000,
+"Antigua and Barbuda": 94000,
+"Argentina": 46300000,
+"Armenia": 2800000,
+"Australia": 26800000,
+"Austria": 9080000,
+"Azerbaijan": 10300000,
+"Bahamas": 410000,
+"Bahrain": 1500000,
+"Bangladesh": 172000000,
+"Barbados": 280000,
+"Belarus": 9300000,
+"Belgium": 11600000,
+"Belize": 420000,
+"Benin": 13500000,
+"Bhutan": 780000,
+"Bolivia": 12400000,
+"Bosnia and Herzegovina": 3200000,
+"Botswana": 2600000,
+"Brazil": 203000000,
+"Brunei": 450000,
+"Bulgaria": 6500000,
+"Burkina Faso": 23000000,
+"Burundi": 13200000,
+"Cabo Verde": 600000,
+"Cambodia": 17000000,
+"Cameroon": 27500000,
+"Canada": 40000000,
+"CAR": 5800000,
+"Chad": 18000000,
+"Chile": 19500000,
+"China": 1412000000,
+"Colombia": 52000000,
+"Comoros": 880000,
+"Congo": 5800000,
+"DR Congo": 102000000,
+"Costa Rica": 5200000,
+"Croatia": 3800000,
+"Cuba": 11200000,
+"Cyprus": 1250000,
+"Czechia": 10700000,
+"Denmark": 5900000,
+"Djibouti": 1100000,
+"Dominica": 72000,
+"Dominican Republic": 11300000,
+"East Timor": 1400000,
+"Ecuador": 18300000,
+"Egypt": 112000000,
+"El Salvador": 6500000,
+"Equatorial Guinea": 1700000,
+"Eritrea": 3600000,
+"Estonia": 1330000,
+"Eswatini": 1200000,
+"Ethiopia": 126000000,
+"Fiji": 940000,
+"Finland": 5600000,
+"France": 68000000,
+"Gabon": 2300000,
+"Gambia": 2800000,
+"Georgia": 3700000,
+"Germany": 84000000,
+"Ghana": 34000000,
+"Greece": 10600000,
+"Grenada": 113000,
+"Guatemala": 18600000,
+"Guinea": 14200000,
+"Guinea-Bissau": 2100000,
+"Guyana": 800000,
+"Haiti": 11500000,
+"Honduras": 10400000,
+"Hungary": 9600000,
+"Iceland": 380000,
+"India": 1428000000,
+"Indonesia": 277000000,
+"Iran": 89000000,
+"Iraq": 46000000,
+"Ireland": 5200000,
+"Israel": 9600000,
+"Italy": 59000000,
+"Jamaica": 2800000,
+"Japan": 124000000,
+"Jordan": 11000000,
+"Kazakhstan": 20000000,
+"Kenya": 56000000,
+"Kiribati": 130000,
+"South Korea": 52000000,
+"Kuwait": 4300000,
+"Kyrgyzstan": 7100000,
+"Laos": 7600000,
+"Latvia": 1840000,
+"Lebanon": 5400000,
+"Lesotho": 2100000,
+"Liberia": 5300000,
+"Libya": 6800000,
+"Liechtenstein": 39000,
+"Lithuania": 2800000,
+"Luxembourg": 660000,
+"Madagascar": 30000000,
+"Malawi": 20400000,
+"Malaysia": 33700000,
+"Maldives": 520000,
+"Mali": 23000000,
+"Malta": 540000,
+"Marshall Islands": 60000,
+"Mauritania": 4800000,
+"Mauritius": 1300000,
+"Mexico": 128000000,
+"Micronesia": 100000,
+"Moldova": 2600000,
+"Monaco": 39000,
+"Mongolia": 3400000,
+"Montenegro": 620000,
+"Morocco": 38000000,
+"Mozambique": 33000000,
+"Myanmar": 55000000,
+"Namibia": 2600000,
+"Nauru": 12000,
+"Nepal": 30000000,
+"Netherlands": 18000000,
+"New Zealand": 5200000,
+"Nicaragua": 7000000,
+"Niger": 27000000,
+"Nigeria": 223000000,
+"North Macedonia": 1850000,
+"Norway": 5500000,
+"Oman": 4600000,
+"Pakistan": 240000000,
+"Palau": 18000,
+"Panama": 4500000,
+"Papua New Guinea": 9800000,
+"Paraguay": 7000000,
+"Peru": 34000000,
+"Philippines": 117000000,
+"Poland": 38000000,
+"Portugal": 10300000,
+"Qatar": 3000000,
+"Romania": 19000000,
+"Russia": 145000000,
+"Rwanda": 14000000,
+"Saint Kitts and Nevis": 48000,
+"Saint Lucia": 180000,
+"Saint Vincent and the Grenadines": 100000,
+"Samoa": 220000,
+"San Marino": 34000,
+"São Tomé and Príncipe": 230000,
+"Saudi Arabia": 36000000,
+"Senegal": 18000000,
+"Serbia": 6800000,
+"Seychelles": 107000,
+"Sierra Leone": 9000000,
+"Singapore": 5700000,
+"Slovakia": 5400000,
+"Slovenia": 2100000,
+"Solomon Islands": 750000,
+"Somalia": 18000000,
+"South Africa": 60000000,
+"South Sudan": 11000000,
+"Spain": 48000000,
+"Sri Lanka": 22000000,
+"Sudan": 46000000,
+"Suriname": 620000,
+"Sweden": 10500000,
+"Switzerland": 8900000,
+"Syria": 23000000,
+"Taiwan": 23500000,
+"Tajikistan": 10000000,
+"Tanzania": 67000000,
+"Thailand": 72000000,
+"Togo": 9000000,
+"Tonga": 107000,
+"Trinidad and Tobago": 1500000,
+"Tunisia": 12000000,
+"Turkey": 85000000,
+"Turkmenistan": 6500000,
+"Tuvalu": 11000,
+"Uganda": 46000000,
+"Ukraine": 37000000,
+"UAE": 10000000,
+"United Kingdom": 67000000,
+"USA": 334000000,
+"Uruguay": 3500000,
+"Uzbekistan": 35000000,
+"Vanuatu": 330000,
+"Vatican": 800,
+"Venezuela": 29000000,
+"Vietnam": 98500000,
+"Yemen": 34000000,
+"Zambia": 20000000,
+"Zimbabwe": 16000000
+};
+
+// Підрахунок сум та максимумів/мінімумів
+let sum = 0;
+let count = 0;
+let maxName = "";
+let maxVal = -Infinity;
+let minName = "";
+let minVal = Infinity;
+
+for (let name in salaries) {
+    let val = salaries[name];
+    sum += val;
+    count += 1;
+
+    if(val > maxVal){
+        maxVal = val;
+        maxName = name;
+    }
+    if(val < minVal){
+        minVal = val;
+        minName = name;
+    }
+}
+
+// Вивід у головне вікно українською
+document.getElementById("summary").innerHTML = `
+<b>Кількість країн:</b> ${count} <br>
+<b>Загальна кількість населення:</b> ${sum.toLocaleString()} <br>
+<b>Найбільше населення:</b> ${maxName} - ${maxVal.toLocaleString()} <br>
+<b>Найменше населення:</b> ${minName} - ${minVal.toLocaleString()} 
+`;
+
+// Сортування за населенням
+let arr = [];
+for(let name in salaries){
+    arr.push([name, salaries[name]]);
+}
+arr.sort((a,b)=>b[1]-a[1]);
+
+let topList = document.getElementById("top10");
+for(let i=0;i<10;i++){
+    let li = document.createElement("li");
+    li.textContent = `${i+1}. ${arr[i][0]} - ${arr[i][1].toLocaleString()}`;
+    topList.appendChild(li);
+}
+
+// Показати/приховати вікно при натисканні кнопки
+document.getElementById("showBtn").addEventListener("click", function(){
+    let flagWindow = document.getElementById("flagWindow");
+    flagWindow.classList.toggle("show");
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+

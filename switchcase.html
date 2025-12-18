@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Квіткова форма</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(140deg, #003300, #006622, #00994d);
+        font-family: "Segoe UI", sans-serif;
+        overflow: hidden;
+    }
+
+    /* --------------------------
+       ПЛАВАЮЧІ ЕЛЕМЕНТИ ФОНУ
+       -------------------------- */
+
+    .float {
+        position: absolute;
+        opacity: 0.4;
+        animation: floating 12s infinite linear;
+    }
+
+    @keyframes floating {
+        0% { transform: translateY(120vh) rotate(0deg); }
+        100% { transform: translateY(-20vh) rotate(360deg); }
+    }
+
+    .leaf {
+        width: 60px;
+        animation-duration: 14s;
+    }
+
+    .light {
+        width: 12px;
+        height: 12px;
+        background: rgba(255, 255, 255, 0.7);
+        border-radius: 50%;
+        box-shadow: 0 0 12px white;
+        animation-duration: 8s;
+    }
+
+    .bubble-f {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.1);
+        filter: blur(2px);
+        animation-duration: 18s;
+    }
+
+    /* --------------------------
+       ПЕЛЮСТКИ КВІТКИ
+       -------------------------- */
+
+    .petal {
+        position: absolute;
+        width: 240px;
+        height: 240px;
+        background: radial-gradient(circle at 30% 30%, #4dff88, #00994d);
+        border-radius: 50% 50% 0 50%;
+        transform-origin: bottom right;
+        box-shadow: 0 0 20px rgba(0,0,0,0.25);
+        animation: wave 6s ease-in-out infinite;
+    }
+
+    @keyframes wave {
+        0% { transform: translateY(0) rotate(var(--rot)); }
+        50% { transform: translateY(-10px) rotate(var(--rot)); }
+        100% { transform: translateY(0) rotate(var(--rot)); }
+    }
+
+    .p1 { --rot:0deg; }
+    .p2 { --rot:45deg; }
+    .p3 { --rot:90deg; }
+    .p4 { --rot:135deg; }
+    .p5 { --rot:180deg; }
+    .p6 { --rot:225deg; }
+    .p7 { --rot:270deg; }
+    .p8 { --rot:315deg; }
+
+    /* --------------------------
+       СЕРЕДИНА КВІТКИ (ФОРМА)
+       -------------------------- */
+
+    .flower-center {
+        position: relative;
+        padding: 35px;
+        background: radial-gradient(circle, #ccffdd, #99ffbb);
+        border-radius: 50%;
+        width: 260px;
+        height: 260px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        box-shadow: inset 0 0 30px rgba(0, 50, 0, 0.4),
+                    0 0 25px rgba(0,0,0,0.4);
+        animation: pop 1.2s ease-out;
+        z-index: 10;
+    }
+
+    @keyframes pop {
+        from { transform: scale(0); opacity: 0; }
+        to   { transform: scale(1); opacity: 1; }
+    }
+
+    .flower-center h2 {
+        margin-bottom: 10px;
+        color: #004d26;
+        text-shadow: 0 0 8px #baffda;
+    }
+
+    .flower-center input {
+        width: 80%;
+        padding: 10px;
+        border: none;
+        border-radius: 10px;
+        margin-top: 10px;
+        background: #eafff1;
+        box-shadow: inset 0 0 8px rgba(0,0,0,0.2);
+        outline: none;
+        font-size: 16px;
+    }
+
+    .flower-center button {
+        margin-top: 15px;
+        padding: 10px 18px;
+        border: none;
+        border-radius: 12px;
+        background: #00b33c;
+        color: white;
+        font-size: 17px;
+        cursor: pointer;
+        transition: 0.25s;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+    }
+
+    .flower-center button:hover {
+        transform: scale(1.09);
+        background: #00e65c;
+        box-shadow: 0 8px 22px rgba(0,0,0,0.45);
+    }
+
+    #result {
+        margin-top: 10px;
+        font-size: 18px;
+        color: #004d26;
+        text-align: center;
+        opacity: 0;
+        transition: 0.4s;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Плаваючі листочки -->
+<img src="data:image/svg+xml;utf8,
+<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'>
+<path fill='%2300cc55' d='M40 0 C10 20 0 40 10 60 C25 85 55 85 70 60 C80 40 70 20 40 0z'/>
+</svg>" class="float leaf" style="left:10%; animation-delay:0s;">
+<img src="data:image/svg+xml;utf8,
+<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'>
+<path fill='%2300aa44' d='M40 0 C10 20 0 40 10 60 C25 85 55 85 70 60 C80 40 70 20 40 0z'/>
+</svg>" class="float leaf" style="left:70%; animation-delay:3s;">
+<img src="data:image/svg+xml;utf8,
+<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'>
+<path fill='%2300dd66' d='M40 0 C10 20 0 40 10 60 C25 85 55 85 70 60 C80 40 70 20 40 0z'/>
+</svg>" class="float leaf" style="left:40%; animation-delay:6s;">
+
+<!-- Світлячки -->
+<div class="float light" style="left:20%; animation-delay:1s;"></div>
+<div class="float light" style="left:80%; animation-delay:5s;"></div>
+<div class="float light" style="left:50%; animation-delay:2s;"></div>
+
+<!-- Бульбашки -->
+<div class="float bubble-f" style="left:30%; animation-delay:4s;"></div>
+<div class="float bubble-f" style="left:60%; animation-delay:7s;"></div>
+
+<!-- Пелюстки -->
+<div class="petal p1"></div>
+<div class="petal p2"></div>
+<div class="petal p3"></div>
+<div class="petal p4"></div>
+<div class="petal p5"></div>
+<div class="petal p6"></div>
+<div class="petal p7"></div>
+<div class="petal p8"></div>
+
+<!-- Центр квітки -->
+<div class="flower-center">
+    <h2>Класифікація рослин</h2>
+    <input id="race" placeholder="Введіть назву рослини">
+    <button onclick="checkType()">Визначити</button>
+    <div id="result"></div>
+</div>
+
+<script>
+function checkType() {
+    const race = document.getElementById("race").value.trim();
+    const result = document.getElementById("result");
+
+    switch (race) {
+        case "Спірогіра":
+        case "Хламідомонада":
+        case "Ламінарія":
+        case "Хлорела":
+        case "Порфіра":
+            result.textContent = "🌿 Водорості";
+            break;
+
+        case "Соняшник":
+        case "Ромашка":
+        case "Айстра":
+        case "Кульбаба":
+        case "Чорнобривці":
+            result.textContent = "🌻 Астрові";
+            break;
+
+        case "Лілія":
+        case "Тюльпан":
+        case "Пролісок":
+        case "Рябчик":
+        case "Плетуха":
+            result.textContent = "🌸 Лілійні";
+            break;
+
+        case "Марсилія":
+        case "Азола":
+        case "Диксонія":
+        case "Платицеріум":
+        case "Орляк":
+            result.textContent = "🪴 Папороті";
+            break;
+
+        case "Кедр":
+        case "Ялиця":
+        case "Сосна":
+        case "Ялина":
+        case "Модрина":
+            result.textContent = "🌳 Голонасінні"
+            break;
+
+        case "Латаття біле":
+        case "Глечики жовті":
+        case "Очерет звичайний":
+        case "Стрілолист звичайний":
+        case "Рдесник":
+            result.textContent = "🪷 Прибережні"
+            break;
+
+        case "Араукарія":
+        case "Монстера":
+        case "Фікус":
+        case "Орхідея":
+        case "Спатифілум":
+            result.textContent = "🌴 Декоративні"
+            break;
+            
+        default:
+            result.textContent = "❗ Немає такого типу рослин";
+    }
+
+    result.style.opacity = 1;
+}
+</script>
+
+</body>
+</html>
+
+

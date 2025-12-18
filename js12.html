@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        /*let numbers = ["Нуль", "Один", "Два"];
+            alert(numbers [0] ); // Нуль
+            alert(numbers [1] ); // Один
+            alert(numbers [2] ); // Два
+            numbers [2] = "не два"; // тепер ["Нуль", "Один", "не два"]
+            alert(numbers);
+            numbers [3] = "Три"; // тепер ["Нуль", "Один", "не два", "Три"] 
+            alert(numbers);*/
+            /*let array = [];
+            array[87] = true; 
+            alert(array.length);*/
+/*let numbers = ['Нуль', 'Один', 'Два'];
+numbers.pop();
+alert(numbers);
+numbers.push('Нове два');
+alert(numbers);
+numbers.shift();
+alert(numbers);
+numbers.unshift('Новий нуль');
+alert(numbers);*/
+/*let array2D = [
+  [1, 2, 3],
+  [4, 5, 6],
+  [7, 8, 9]
+];
+alert(array2D[0][1])*/
+/*let colors = [ "Жовтий", "Синій" ];
+alert(colors);
+colors.push("Червоний");
+alert(colors);
+colors[colors.length - 2] = "Чорний";
+alert(colors);
+colors.shift();
+alert(colors);
+colors.unshift("Зелений", "Помаранчевий");
+alert(colors);*/
+let number=+prompt("How many compliments do you want?",10)
+let compliments = ["smart","creative","strong","brave","helpful","clever","skilled","focused","talented","reliable","calm","sharp","bright","kind","honest","patient","curious","polite","confident","ambitious","friendly","responsible","energetic","hardworking","organized","thoughtful","adaptive","determined","fair"];
+for (let i = 0; i < number; i++) {
+let randCompliment=Math.floor(Math.random()*compliments.length)
+document.writeln(compliments[randCompliment]+"<br>")}
+    </script>
+</body>
+</html>

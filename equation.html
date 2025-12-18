@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Квадратне рівняння Veronica</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap');
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #e0d7ff, #b39dff);
+    font-family: 'Fredoka One', cursive;
+}
+
+.card {
+    background: #7044ff; /* колір Veronica */
+    padding: 40px 30px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(112,68,255,0.6);
+    width: 420px;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before, .card::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    width: 120px; height: 120px;
+    animation: float 6s infinite ease-in-out alternate;
+}
+
+.card::before { top: -40px; left: -30px; }
+.card::after { bottom: -40px; right: -30px; animation-delay: 3s; }
+
+@keyframes float {
+    0% { transform: translateY(0px) translateX(0px); }
+    100% { transform: translateY(20px) translateX(20px); }
+}
+
+h2 {
+    margin-bottom: 25px;
+    font-size: 2rem;
+    text-shadow: 0 0 12px #fff;
+}
+
+input {
+    width: 60px;
+    padding: 10px;
+    font-size: 1.2rem;
+    border-radius: 12px;
+    border: none;
+    margin: 0 10px;
+    text-align: center;
+    outline: none;
+}
+
+button {
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: none;
+    background: #fff;
+    color: #7044ff;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+#qe_sol {
+    margin-top: 20px;
+    font-size: 1.4rem;
+    display: block;
+    min-height: 40px;
+    color: #ffe0ff;
+    text-shadow: 0 0 6px #fff;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Розв'язок квадратного рівняння</h2>
+    <form name="qef" action="javascript:quadratic_equation()">
+        a <input name="a" type="number" value="1">
+        b <input name="b" type="number" value="2">
+        c <input name="c" type="number" value="-3"><br>
+        <button type="submit">Розрахувати</button>
+        <button type="reset">Скинути</button>
+    </form>
+    <span id="qe_sol">Введіть коефіцієнти та натисніть "Розрахувати"</span>
+</div>
+
+<script>
+function quadratic_equation() {
+    let a = Number(document.qef.a.value);
+    let b = Number(document.qef.b.value);
+    let c = Number(document.qef.c.value);
+    let sol = document.getElementById("qe_sol");
+
+    if (a === 0) {
+        sol.textContent = "Це не квадратне рівняння!";
+        return;
+    }
+
+    let D = b**2 - 4*a*c;
+    let x1, x2, string;
+
+    if (D > 0) {
+        x1 = (-b + Math.sqrt(D)) / (2*a);
+        x2 = (-b - Math.sqrt(D)) / (2*a);
+        string = `x₁ = ${x1.toFixed(2)}, x₂ = ${x2.toFixed(2)}`;
+    } else if (D === 0) {
+        x1 = -b / (2*a);
+        string = `x = ${x1.toFixed(2)}`;
+    } else {
+        string = "Квадратне рівняння коренів не має!";
+    }
+
+    sol.textContent = string;
+}
+</script>
+
+</body>
+</html>

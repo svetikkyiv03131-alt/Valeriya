@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        /*let str = "у дворі трава на траві дрова";
+alert( str.indexOf("сіно") ); // 8
+alert( str.indexOf("у") ); // 0, тому, що "у" зустрінеться на самому початку рядка
+alert( str.indexOf("трав", 9) ); // 17, і ми знайдемо "трав" ще раз*/
+/*let str = "у дворі трава на траві дрова";
+alert(str.substring(2,6) ); // «двор»
+alert(str.substr(2,6)); // «дворі »
+alert(str.slice(2,-6));*/
+function bigOne(str) {
+ if (str.charAt(0)==0) return str= 'Прохання, не вводьте порожніх рядків ';
+  return str[0].toUpperCase() + str.slice(1); // тут ми перестворимо рядок
+}
+let strInBigOne = prompt("Введіть рядок", "ім'я пишеться з великої літери");
+alert( bigOne(strInBigOne) );
+
+    </script>
+</body>
+</html>

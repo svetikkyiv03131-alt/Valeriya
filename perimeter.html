@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title> периметр і площа</title>
+  <style>
+    body{
+      background-color: lightgoldenrodyellow;
+    }
+    .card{background:#fff59d;border:2px solid #fbc02d;padding:14px;border-radius:8px;max-width:520px}
+    label{display:block;margin-top:8px}
+    input[type=number]{width:100%;padding:8px;margin-top:4px;box-sizing:border-box}
+    button{background:#fbc02d;border:none;padding:8px 12px;border-radius:6px;cursor:pointer;margin-top:10px}
+    .out{margin-top:10px;font-weight:700}
+  </style>
+</head>
+<body>
+  <h1>Периметр і площа </h1>
+  <div class="card">
+    <label for="a">Введіть сторону a</label>
+    <input id="a" type="number" step="any" min="0" />
+
+    <label for="b">Введіть сторону b</label>
+    <input id="b" type="number" step="any" min="0" />
+
+    <button id="perim">Порахувати периметр</button>
+    <button id="area">Порахувати площу</button>
+    <div id="out" class="out"></div>
+  </div>
+
+  <script>
+    function r2(x){return Math.round(x*100)/100}
+    document.getElementById('perim').addEventListener('click', function(){
+      const a = parseFloat(document.getElementById('a').value) || 0;
+      const b = parseFloat(document.getElementById('b').value) || 0;
+      const P = 2*a + 2*b;
+      // Відтворюємо поведінку: показати периметр
+      document.getElementById('out').textContent = 'Периметр: ' + r2(P) + ' cm';
+    });
+    document.getElementById('area').addEventListener('click', function(){
+      const a = parseFloat(document.getElementById('a').value) || 0;
+      const b = parseFloat(document.getElementById('b').value) || 0;
+      const S = a * b;
+      document.getElementById('out').textContent = 'Площа: ' + r2(S) + ' cm²';
+    });
+  </script>
+</body>
+</html>

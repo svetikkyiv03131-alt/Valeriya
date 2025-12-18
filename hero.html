@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Євробачення 2016</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #b3e5ff, #e0f4ff);
+        padding: 30px;
+        overflow-x: hidden;
+        position: relative;
+    }
+
+    /* Плаваючі полігони на фоні */
+    .floating-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: -1;
+    }
+
+    .poly {
+        position: absolute;
+        width: 160px;
+        height: 160px;
+        background: rgba(255, 255, 255, 0.23);
+        clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+        animation: float 18s infinite linear;
+        filter: blur(2px);
+    }
+
+    .p1 {
+        top: 15%;
+        left: 10%;
+        animation-duration: 22s;
+        background: rgba(255, 255, 255, 0.18);
+    }
+
+    .p2 {
+        top: 60%;
+        left: 70%;
+        animation-duration: 26s;
+        background: rgba(255, 255, 255, 0.25);
+    }
+
+    .p3 {
+        top: 40%;
+        left: 30%;
+        animation-duration: 30s;
+        background: rgba(255, 255, 255, 0.20);
+    }
+
+    @keyframes float {
+        0%   { transform: translateY(0) rotate(0deg); }
+        50%  { transform: translateY(-60px) rotate(180deg); }
+        100% { transform: translateY(0) rotate(360deg); }
+    }
+
+    /* Контейнер форми */
+    .form-container {
+        background: #ffffffcc;
+        padding: 25px;
+        max-width: 420px;
+        margin: auto;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0, 120, 180, 0.2);
+        backdrop-filter: blur(6px);
+        position: relative;
+        z-index: 10;
+    }
+
+    h3 {
+        text-align: center;
+        color: #007bb8;
+        margin-bottom: 20px;
+    }
+
+    .options label {
+        display: block;
+        padding: 10px 15px;
+        background: #d6f1ff;
+        border-radius: 12px;
+        margin-bottom: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .options label:hover {
+        background: #bde8ff;
+    }
+
+    .actions {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+    }
+
+    button {
+        padding: 10px 18px;
+        border: none;
+        border-radius: 12px;
+        font-size: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button[type="submit"] {
+        background: #49b4ff;
+        color: white;
+    }
+
+    button[type="submit"]:hover {
+        background: #1c9dea;
+    }
+
+    button[type="button"] {
+        background: #e2f5ff;
+        color: #007bb8;
+    }
+
+    button[type="button"]:hover {
+        background: #c5eaff;
+    }
+
+    .extra {
+        margin-top: 25px;
+        padding: 15px;
+        background: #e8f7ff;
+        border-left: 4px solid #49b4ff;
+        border-radius: 10px;
+        font-size: 14px;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- ПЛАВАЮЧІ ПОЛІГОНИ -->
+<div class="floating-bg">
+    <div class="poly p1"></div>
+    <div class="poly p2"></div>
+    <div class="poly p3"></div>
+</div>
+
+<div class="form-container">
+    <h3>Хто виграв Євробачення у 2016 році?</h3>
+
+    <form id="euro-form" onsubmit="event.preventDefault(); checkAnswer();">
+        <div class="options">
+            <label><input type="radio" name="answer" value="Джамала"> Джамала</label>
+            <label><input type="radio" name="answer" value="Інше"> Інше</label>
+            <label><input type="radio" name="answer" value="Злата Огнєвіч"> Злата Огнєвіч</label>
+            <label><input type="radio" name="answer" value="Вєрка Сердючка"> Вєрка Сердючка</label>
+        </div>
+
+        <div class="actions">
+            <button type="submit">Перевірити</button>
+            <button type="button" onclick="document.getElementById('euro-form').reset();">Очистити</button>
+        </div>
+    </form>
+
+    <div class="extra">
+        ➤ Підказка: переможець представляв Україну!<br>
+    </div>
+</div>
+
+<script>
+function checkAnswer() {
+    const ans = document.querySelector('input[name="answer"]:checked');
+    if (!ans) {
+        alert("Будь ласка, виберіть варіант!");
+        return;
+    }
+    if (ans.value === "Джамала") alert("Правильно!");
+    else alert("Неправильно. Спробуйте ще раз.");
+}
+</script>
+
+</body>
+</html>

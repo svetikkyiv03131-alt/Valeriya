@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circles</title>
+    <style>
+        #myCanvas {
+            border: 1px solid #ccc;
+            display: block;
+            margin: 20px auto;
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="myCanvas" width="800" height="600"></canvas>
+
+    <script>
+        const canvas = document.getElementById("myCanvas"); 
+        const ctx = canvas.getContext("2d");
+
+        let number = +prompt("Скільки хочем кіл?", 100); 
+
+        if (isNaN(number) || number <= 0) {
+            number = 50; 
+        }
+
+        for (let i = 0; i < number; i++) {
+            
+            let r = Math.floor(Math.random() * 256);
+            let g = Math.floor(Math.random() * 256);
+            let b = Math.floor(Math.random() * 256);
+            
+            let radius = 10 + Math.round(Math.random() * 50); 
+
+            let x = Math.round(Math.random() * (canvas.width - radius * 2)) + radius;
+            let y = Math.round(Math.random() * (canvas.height - radius * 2)) + radius;
+
+            ctx.beginPath();
+            
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+
+            ctx.fillStyle = rgb($(r),$(g),$(b));
+            ctx.strokeStyle = "black"; 
+
+            ctx.fill();
+            ctx.stroke();
+            
+            ctx.closePath();
+        }
+
+    </script>
+</body>
+</html>

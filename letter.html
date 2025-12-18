@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Велика перша літера 🎉</title>
+
+<style>
+    /* Фон – сюрреалістична карнавальна хвиля */
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff6fd8, #3813c2);
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Trebuchet MS", sans-serif;
+        color: #fff;
+    }
+
+    /* Анімовані неон-плями */
+    .blob {
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        filter: blur(140px);
+        animation: float 12s infinite ease-in-out alternate;
+        border-radius: 50%;
+    }
+
+    .blob:nth-child(1) {
+        background: #ffea00;
+        top: -50px;
+        left: -70px;
+    }
+
+    .blob:nth-child(2) {
+        background: #00eaff;
+        top: 40%;
+        right: -90px;
+        animation-duration: 10s;
+    }
+
+    .blob:nth-child(3) {
+        background: #ff00c8;
+        bottom: -80px;
+        left: 50px;
+        animation-duration: 14s;
+    }
+
+    @keyframes float {
+        from { transform: translateY(0) rotate(0deg); }
+        to { transform: translateY(-60px) rotate(20deg); }
+    }
+
+    /* Контейнер */
+    .box {
+        position: relative;
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 35px 40px;
+        border-radius: 20px;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 0 25px rgba(255,255,255,0.4);
+        text-align: center;
+        width: 380px;
+    }
+
+    h1 {
+        margin: 0 0 20px;
+        font-size: 26px;
+        color: #fff4d4;
+        text-shadow: 0 0 10px #ffe3b3;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 12px;
+        border: none;
+        font-size: 18px;
+        outline: none;
+        margin-bottom: 20px;
+        background: rgba(255, 255, 255, 0.25);
+        color: #fff;
+        text-shadow: 0 0 6px rgba(0,0,0,0.4);
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+        background: #ffe066;
+        color: #000;
+        transition: 0.2s;
+        box-shadow: 0 0 12px rgba(255,255,200,0.7);
+    }
+
+    button:hover {
+        transform: scale(1.07);
+        background: #fff27f;
+        box-shadow: 0 0 20px rgba(255,255,255,0.8);
+    }
+
+    #output {
+        margin-top: 18px;
+        font-size: 20px;
+        color: #fff7d1;
+        text-shadow: 0 0 8px #ffe4a6;
+        min-height: 25px;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="blob"></div>
+<div class="blob"></div>
+<div class="blob"></div>
+
+<div class="box">
+    <h1>✨ Велика перша літера ✨</h1>
+
+    <input id="text" type="text" placeholder="Введіть рядок...">
+
+    <button onclick="bigOne()">Магія!</button>
+
+    <div id="output"></div>
+</div>
+
+<script>
+function bigOne() {
+    let str = document.getElementById("text").value.trim();
+    let out = document.getElementById("output");
+
+    // Реакція фону — струшування
+    document.body.style.animation = "shake 0.25s";
+
+    setTimeout(() => document.body.style.animation = "", 250);
+
+    if (str.length === 0) {
+        out.innerHTML = "😠 Не вводьте порожній рядок!";
+        return;
+    }
+
+    let result = str[0].toUpperCase() + str.slice(1);
+    out.innerHTML = "🎉 Результат: " + result;
+}
+
+/* Ефект здивування (трусіння фону) */
+const shake = `
+@keyframes shake {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(5px, -3px); }
+    50% { transform: translate(-4px, 4px); }
+    75% { transform: translate(3px, -4px); }
+    100% { transform: translate(0, 0); }
+}`;
+let style = document.createElement("style");
+style.innerHTML = shake;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>

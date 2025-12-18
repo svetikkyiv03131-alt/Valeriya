@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <title>Пора року за місяцем</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #b47cff, #5e2ea3);
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    /* 3D ефект "віконечка" */
+    .window-box {
+      background: #ffffff15;
+      border-radius: 25px;
+      padding: 35px;
+      width: 380px;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3),
+                  inset 0 0 20px rgba(255, 255, 255, 0.1);
+      animation: popUp 0.7s ease;
+      transform-style: preserve-3d;
+    }
+
+    @keyframes popUp {
+      from { opacity: 0; transform: translateY(40px) scale(0.8); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    h2 {
+      text-align: center;
+      color: #f2e8ff;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px #c49bff;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      font-size: 17px;
+      border-radius: 15px;
+      border: none;
+      margin-bottom: 20px;
+      outline: none;
+      background: #ffffffcc;
+      transition: 0.3s;
+    }
+    input:focus {
+      box-shadow: 0 0 10px #c49bff;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      font-size: 18px;
+      border: none;
+      border-radius: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, #a86dff, #6c1fb3);
+      color: white;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.35);
+    }
+
+    .result {
+      margin-top: 25px;
+      color: #f5eaff;
+      font-size: 19px;
+      font-weight: 700;
+      text-align: center;
+      min-height: 26px;
+      text-shadow: 0 0 7px #c49bff;
+    }
+
+    /* Декоративні елементи */
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: #ffffff22;
+      filter: blur(3px);
+      animation: float 8s infinite ease-in-out;
+    }
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-30px); }
+      100% { transform: translateY(0); }
+    }
+
+    .bubble:nth-child(1) { width: 120px; height: 120px; top: 10%; left: 15%; animation-duration: 7s; }
+    .bubble:nth-child(2) { width: 180px; height: 180px; bottom: 8%; right: 10%; animation-duration: 9s; }
+    .bubble:nth-child(3) { width: 90px; height: 90px; top: 60%; left: 5%; animation-duration: 6s; }
+  </style>
+</head>
+<body>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+
+  <div class="window-box">
+    <h2>Ваш місяць народження</h2>
+    <input type="number" id="month" placeholder="Введіть число від 1 до 12" />
+    <button onclick="checkSeason()">Дізнатись пору року</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function checkSeason() {
+      let seson = +document.getElementById('month').value;
+      let msg = '';
+
+      switch (seson) {
+        case 1:
+        case 2:
+        case 12:
+          msg = 'Ви народились взимку';
+          break;
+        case 3:
+        case 4:
+        case 5:
+          msg = 'Ви народились навесні';
+          break;
+        case 6:
+        case 7:
+        case 8:
+          msg = 'Ви народились влітку';
+          break;
+        case 9:
+        case 10:
+        case 11:
+          msg = 'Ви народились восени';
+          break;
+        default:
+          msg = 'Невірний місяць!';
+      }
+
+      document.getElementById('result').textContent = msg;
+    }
+  </script>
+</body>
+</html>

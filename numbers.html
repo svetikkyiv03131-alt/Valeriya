@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аналіз числа</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden; /* щоб елементи не викликали прокрутку */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #111;
+            position: relative;
+        }
+
+        /* Плаваючі елементи */
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) translateX(0); }
+            50% { transform: translateY(50vh) translateX(50px); }
+            100% { transform: translateY(-50vh) translateX(-50px); }
+        }
+
+        .form-container {
+            position: relative;
+            z-index: 10; /* поверх плаваючих елементів */
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            text-align: center;
+            color: white;
+            background: linear-gradient(270deg, #FF5733, #33FFBD, #8E44AD, #FFC300);
+            background-size: 800% 800%;
+            animation: gradientAnimation 15s ease infinite;
+        }
+
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            width: 200px;
+            border: 2px solid white;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: rgba(255,255,255,0.3);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: rgba(255,255,255,0.6);
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            white-space: pre-line;
+        }
+    </style>
+</head>
+<body>
+    <!-- Плаваючі елементи -->
+    <div class="bubble" style="width:40px; height:40px; background:#FF6F61; left:10%; animation-duration:25s;"></div>
+    <div class="bubble" style="width:60px; height:60px; background:#6A5ACD; left:70%; animation-duration:30s;"></div>
+    <div class="bubble" style="width:30px; height:30px; background:#FFD700; left:50%; animation-duration:20s;"></div>
+    <div class="bubble" style="width:50px; height:50px; background:#33FFBD; left:30%; animation-duration:35s;"></div>
+    <div class="bubble" style="width:70px; height:70px; background:#FF33A8; left:80%; animation-duration:40s;"></div>
+
+    <div class="form-container">
+        <h2>Аналіз числа</h2>
+        <input type="text" id="numberInput" placeholder="Введіть число">
+        <br>
+        <button onclick="analyzeNumber()">Аналізувати</button>
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        function analyzeNumber() {
+            const number = document.getElementById('numberInput').value;
+            let sumDigits = 0;
+            let evenCount = 0;
+            let oddCount = 0;
+
+            for (let i = 0; i < number.length; i++) {
+                let digit = parseInt(number[i]);
+                if (!isNaN(digit)) {
+                    sumDigits += digit;
+                    if (digit % 2 === 0) {
+                        evenCount++;
+                    } else {
+                        oddCount++;
+                    }
+                }
+            }
+
+            document.getElementById('result').textContent =
+                `Кількість знаків: ${number.length}
+Сума цифр: ${sumDigits}
+Парні цифри: ${evenCount}
+Непарні цифри: ${oddCount}`;
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+            
+
+

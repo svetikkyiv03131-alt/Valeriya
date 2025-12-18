@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Таблиця множення</title>
+    <style>
+        body{
+            background-color: lightcyan;
+        }
+        table {
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px 12px;
+            text-align: center;
+        }
+        th {
+            background-color: #800020; 
+            color: white;
+        }
+        td.diagonal {
+            background-color: #800020; 
+            color: white;
+            font-weight: bold;
+        }
+        td {
+            background-color: #f9f9f9; 
+        }
+        #multiplicationTable {
+            display: none; 
+        }
+        #showButton {
+            background-color: #800020;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        #showButton:hover {
+            background-color: #a00030;
+        }
+    </style>
+</head>
+<body>
+    <h2>Не вмієш множити? Тримай таблицю!</h2>
+    <button id="showButton">Показати таблицю</button>
+    
+    <table id="multiplicationTable"></table>
+
+    <script>
+        const table = document.getElementById("multiplicationTable");
+        const button = document.getElementById("showButton");
+        function createTable() {
+            table.innerHTML = "";
+            let headerRow = "<tr><th>*</th>";
+            for (let j = 1; j <= 10; j++) {
+                headerRow += `<th>${j}</th>`;
+            }
+            headerRow += "</tr>";
+            table.innerHTML += headerRow;
+            for (let i = 1; i <= 10; i++) {
+                let row = `<tr><th>${i}</th>`; 
+                for (let j = 1; j <= 10; j++) {
+                    if (i === j) {
+                        row += `<td class="diagonal">${i * j}</td>`;
+                    } else {
+                        row += `<td>${i * j}</td>`;
+                    }
+                }
+                row += "</tr>";
+                table.innerHTML += row;
+            }
+        }
+        button.addEventListener("click", () => {
+            createTable();
+            table.style.display = "table"; 
+            button.style.display = "none"; 
+        });
+    </script>
+</body>
+</html>

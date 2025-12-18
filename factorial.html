@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Космічний Факторіал</title>
+<style>
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffb27f, #ff9366);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    width: 400px;
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(14px);
+    border: 2px solid rgba(255,160,130,0.3);
+    box-shadow: 0 0 30px rgba(255,150,120,0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+h2 { color: #fff7f0; text-shadow:0 0 8px #ff9f80; margin-bottom:20px; }
+
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    font-size: 1rem;
+    outline: none;
+    background: rgba(255,255,255,0.25);
+    box-shadow: inset 0 0 8px rgba(255,180,140,0.6);
+    color: #fff;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+button {
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: none;
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, #ff9966, #ffb380);
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(255,160,130,0.7);
+    margin-bottom: 20px;
+}
+
+button:hover { transform: scale(1.05); box-shadow: 0 0 25px rgba(255,160,130,1); }
+
+.digits3D {
+    position: relative;
+    width: 100%;
+    height: 250px;
+    perspective: 1000px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.digit {
+    position: absolute;
+    font-size: 1.5rem;
+    color: #fff7f0;
+    text-shadow: 0 0 8px #ffb07f;
+    transform-style: preserve-3d;
+    transition: transform 1s ease;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h2>3D Космічний Факторіал</h2>
+    <input type="number" id="num" placeholder="Введіть число">
+    <button onclick="compute()">Обчислити</button>
+    <div class="digits3D" id="output"></div>
+</div>
+
+<script>
+let animationInterval;
+
+function factorial(n) {
+    if(n < 0) return "Невідповідне";
+    if(n === 0) return 1;
+    return n * factorial(n - 1);
+}
+
+function compute() {
+    const num = Number(document.getElementById("num").value);
+    const res = factorial(num);
+    const container = document.getElementById("output");
+    container.innerHTML = "";
+    clearInterval(animationInterval);
+
+    if(typeof res === "string") {
+        container.textContent = res;
+        return;
+    }
+
+    const digits = res.toString().split('');
+    const digitElements = [];
+
+    digits.forEach((d) => {
+        const span = document.createElement('span');
+        span.classList.add('digit');
+        span.textContent = d;
+        container.appendChild(span);
+        digitElements.push(span);
+    });
+
+    const radius = 80; // радіус кружляння
+    let rotation = 0;
+    const centerX = container.clientWidth / 2;
+    const centerY = container.clientHeight / 2;
+
+    // Кружляння цифр навколо центру контейнера
+    animationInterval = setInterval(() => {
+        rotation += 3;
+        digitElements.forEach((el, i) => {
+            const theta = (i*(360/digitElements.length) + rotation) * Math.PI/180;
+            const x = radius * Math.cos(theta);
+            const y = radius * Math.sin(theta);
+            el.style.transform = `translate(${x}px, ${y}px)`;
+        });
+    }, 50);
+
+    // Через 4 секунди збираємо цифри в рядок посередині
+    setTimeout(() => {
+        clearInterval(animationInterval);
+        const totalWidth = digits.length * 16;
+        digitElements.forEach((el, i) => {
+            el.style.transition = 'transform 1s ease';
+            el.style.transform = `translateX(${i*16 - totalWidth/2}px) translateY(0)`;
+        });
+    }, 4000);
+}
+</script>
+
+</body>
+</html>
+
